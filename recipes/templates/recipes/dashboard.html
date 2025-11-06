@@ -1,0 +1,67 @@
+{% extends 'recipes/base.html' %}
+
+{% block title %}Dashboard - Pet Recipe System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1>My Dashboard</h1>
+        <p class="lead">Welcome back, {{ user.username }}! Here's an overview of your pets.</p>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-8">
+        <h2>My Pets</h2>
+        {% if pets %}
+            <div class="row">
+                {% for pet in pets %}
+                <div class="col-md-6 mb-3">
+                    <div class="card pet-card">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ pet.name }}</h5>
+                            <h6 class="card-subtitle mb-2 text-muted">{{ pet.get_species_display }}</h6>
+                            <p class="card-text">
+                                <strong>Breed:</strong> {{ pet.breed }}<br>
+                                <strong>Age:</strong> {{ pet.age }} years<br>
+                                <strong>Weight:</strong> {{ pet.weight }} kg
+                            </p>
+                            <a href="{% url 'pet_detail' pet.pk %}" class="btn btn-primary btn-sm">View Details</a>
+                            <a href="{% url 'recommend_recipes' pet.pk %}" class="btn btn-success btn-sm">View Recipes</a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>You haven't added any pets yet.</p>
+        {% endif %}
+        <a href="{% url 'add_pet' %}" class="btn btn-success mt-3">Add New Pet</a>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5>Quick Stats</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Total Pets:</strong> {{ pets.count }}</p>
+                <p><strong>Member Since:</strong> {{ user.date_joined|date:"F Y" }}</p>
+            </div>
+        </div>
+        
+        <div class="card mt-3">
+            <div class="card-header">
+                <h5>Quick Actions</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a href="{% url 'add_pet' %}" class="btn btn-outline-primary">Add New Pet</a>
+                    <a href="{% url 'recipe_search' %}" class="btn btn-outline-success">Browse Recipes</a>
+                    <a href="{% url 'ingredient_list' %}" class="btn btn-outline-info">View Ingredients</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

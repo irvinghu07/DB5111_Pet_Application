@@ -1,0 +1,106 @@
+{% extends 'recipes/base.html' %}
+
+{% block title %}Available Ingredients - Pet Recipe System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1>Available Ingredients</h1>
+        <p class="lead">All ingredients that can be used in pet recipes</p>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">Proteins</h4>
+            </div>
+            <div class="card-body">
+                {% if proteins %}
+                    <ul class="list-group list-group-flush">
+                        {% for protein in proteins %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong>{{ protein.name }}</strong><br>
+                                <small class="text-muted">
+                                    {{ protein.content_per_gram }}g protein/g | 
+                                    {{ protein.calories_per_gram }} cal/g
+                                </small>
+                            </div>
+                            <span class="badge bg-primary rounded-pill">Protein</span>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="text-muted">No proteins added yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header bg-warning text-dark">
+                <h4 class="mb-0">Fats</h4>
+            </div>
+            <div class="card-body">
+                {% if fats %}
+                    <ul class="list-group list-group-flush">
+                        {% for fat in fats %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong>{{ fat.name }}</strong><br>
+                                <small class="text-muted">
+                                    {{ fat.content_per_gram }}g fat/g | 
+                                    {{ fat.calories_per_gram }} cal/g
+                                </small>
+                            </div>
+                            <span class="badge bg-warning text-dark rounded-pill">Fat</span>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="text-muted">No fats added yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">Vitamins</h4>
+            </div>
+            <div class="card-body">
+                {% if vitamins %}
+                    <ul class="list-group list-group-flush">
+                        {% for vitamin in vitamins %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong>{{ vitamin.name }}</strong><br>
+                                <small class="text-muted">
+                                    {{ vitamin.content_per_gram }}{{ vitamin.unit }}/g
+                                </small>
+                            </div>
+                            <span class="badge bg-success rounded-pill">Vitamin</span>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="text-muted">No vitamins added yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="alert alert-info">
+            <h5>Admin Note</h5>
+            <p>Ingredients can be added and managed through the Django admin interface. Only administrators can add new ingredients to ensure nutritional accuracy.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,133 @@
+# === Django / Python ===
+*.py[cod]
+__pycache__/
+*.so
+*.log
+*.pot
+*.pyc
+*.pyo
+*.pyd
+*.sqlite3
+db.sqlite3
+*.db
+*.db-journal
+*.pkl
+*.pickle
+*.pyproj
+*.sublime-project
+*.sublime-workspace
+*.bak
+*.swp
+*.tmp
+
+# Django specific
+*.mo
+*.pot
+*.log
+local_settings.py
+media/
+staticfiles/
+static_root/
+static/
+build/
+dist/
+*.egg-info/
+.env
+.env.*
+.env.local
+.env.development
+.env.production
+
+# === Virtual Environments ===
+.venv/
+venv/
+env/
+ENV/
+pip-wheel-metadata/
+pip-log.txt
+
+# === Unit test / coverage ===
+htmlcov/
+.tox/
+.nox/
+.coverage
+coverage.xml
+*,cover
+.pytest_cache/
+.cache/
+nosetests.xml
+test-results.xml
+junit.xml
+
+# === IDEs ===
+# PyCharm / IntelliJ
+.idea/
+*.iml
+
+# VS Code
+.vscode/
+.history/
+.code-workspace
+
+# Sublime Text
+*.sublime-workspace
+*.sublime-project
+
+# === OS Specific ===
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+._*
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+.nfs*
+
+# === Misc ===
+# Logs and temp
+*.log
+*.pid
+*.seed
+*.pid.lock
+*.out
+*.err
+*.orig
+*.rej
+
+# Backup files
+*.bak
+*.swp
+*.swo
+*~
+
+# === Docker ===
+docker-compose.override.yml
+*.pid
+*.seed
+*.tar
+*.lock
+
+# === MyPy / Pyre / Type checkers ===
+.mypy_cache/
+.dmypy.json
+.pyre/
+.pytype/
+.pyright/
+
+# === Jupyter / Notebooks (optional if used for docs) ===
+.ipynb_checkpoints/
+.notebooks_cache/
+
+# === Other tools ===
+node_modules/
+bower_components/
+__pypackages__/
+

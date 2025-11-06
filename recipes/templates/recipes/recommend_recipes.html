@@ -1,0 +1,82 @@
+{% extends 'recipes/base.html' %}
+
+{% block title %}Recipe Recommendations for {{ pet.name }} - Pet Recipe System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'pet_detail' pet.pk %}">{{ pet.name }}</a></li>
+                <li class="breadcrumb-item active">Recipe Recommendations</li>
+            </ol>
+        </nav>
+        
+        <h1>Recipe Recommendations for {{ pet.name }}</h1>
+        <p class="lead">Based on {{ pet.name }}'s profile: {{ pet.species }}, {{ pet.weight }}kg, {{ pet.age }} years old</p>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-8">
+        {% if recipes %}
+            <h3>Available Recipes</h3>
+            <div class="row">
+                {% for recipe in recipes %}
+                <div class="col-md-6 mb-3">
+                    <div class="card recipe-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ recipe.name }}</h5>
+                            <p class="card-text">{{ recipe.description }}</p>
+                            <ul class="list-unstyled small">
+                                <li><strong>Prep Time:</strong> {{ recipe.preparation_time }} minutes</li>
+                                <li><strong>Calories:</strong> {{ recipe.calculate_total_calories|floatformat:0 }} cal</li>
+                                <li><strong>Created:</strong> {{ recipe.created_at|date:"M d, Y" }}</li>
+                            </ul>
+                            <a href="{% url 'recipe_detail' recipe.pk %}" class="btn btn-primary">View Full Recipe</a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="alert alert-info">
+                <h4>No Recipes Available</h4>
+                <p>There are currently no recipes created for {{ pet.name }}.</p>
+                <p>Please contact an administrator to create custom recipes based on {{ pet.name }}'s nutritional needs.</p>
+            </div>
+        {% endif %}
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5>{{ pet.name }}'s Profile</h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-unstyled">
+                    <li><strong>Species:</strong> {{ pet.get_species_display }}</li>
+                    <li><strong>Breed:</strong> {{ pet.breed }}</li>
+                    <li><strong>Age:</strong> {{ pet.age }} years</li>
+                    <li><strong>Weight:</strong> {{ pet.weight }} kg</li>
+                </ul>
+                <a href="{% url 'pet_detail' pet.pk %}" class="btn btn-sm btn-outline-primary">View Full Profile</a>
+            </div>
+        </div>
+        
+        <div class="card mt-3">
+            <div class="card-header">
+                <h5>Recommendation Tips</h5>
+            </div>
+            <div class="card-body">
+                <p class="small">Our recipe recommendations are based on:</p>
+                <ul class="small">
+                    <li>Your pet's species and size</li>
+                    <li>Age-appropriate nutrition</li>
+                    <li>Balanced macro and micronutrients</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

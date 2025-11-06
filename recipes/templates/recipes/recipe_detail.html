@@ -1,0 +1,147 @@
+{% extends 'recipes/base.html' %}
+
+{% block title %}{{ recipe.name }} - Pet Recipe System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'pet_detail' recipe.pet.pk %}">{{ recipe.pet.name }}</a></li>
+                <li class="breadcrumb-item active">{{ recipe.name }}</li>
+            </ol>
+        </nav>
+        
+        <h1>{{ recipe.name }}</h1>
+        <p class="lead">Recipe for {{ recipe.pet.name }}</p>
+        
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5 class="card-title">Description</h5>
+                <p>{{ recipe.description }}</p>
+                
+                <div class="row mt-3">
+                    <div class="col-md-4">
+                        <p><strong>Preparation Time:</strong> {{ recipe.preparation_time }} minutes</p>
+                    </div>
+                    <div class="col-md-4">
+                        <p><strong>Total Calories:</strong> {{ total_calories|floatformat:0 }} cal</p>
+                    </div>
+                    <div class="col-md-4">
+                        <p><strong>Created:</strong> {{ recipe.created_at|date:"M d, Y" }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h3>Ingredients</h3>
+        
+        {% if proteins %}
+        <div class="card mb-3">
+            <div class="card-header">
+                <h5 class="mb-0">Proteins</h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-sm">
+                    <thead>
+                        <tr>
+                            <th>Protein Source</th>
+                            <th>Amount (g)</th>
+                            <th>Protein Content</th>
+                            <th>Calories</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for rp in proteins %}
+                        <tr>
+                            <td>{{ rp.protein.name }}</td>
+                            <td>{{ rp.amount_grams }}</td>
+                            <td>{{ rp.amount_grams|floatformat:1 }} × {{ rp.protein.content_per_gram }} = 
+                                {{ rp.amount_grams|floatformat:1|mul:rp.protein.content_per_gram|floatformat:1 }}g</td>
+                            <td>{{ rp.amount_grams|floatformat:1|mul:rp.protein.calories_per_gram|floatformat:0 }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        {% endif %}
+        
+        {% if fats %}
+        <div class="card mb-3">
+            <div class="card-header">
+                <h5 class="mb-0">Fats</h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-sm">
+                    <thead>
+                        <tr>
+                            <th>Fat Source</th>
+                            <th>Amount (g)</th>
+                            <th>Fat Content</th>
+                            <th>Calories</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for rf in fats %}
+                        <tr>
+                            <td>{{ rf.fat.name }}</td>
+                            <td>{{ rf.amount_grams }}</td>
+                            <td>{{ rf.amount_grams|floatformat:1 }} × {{ rf.fat.content_per_gram }} = 
+                                {{ rf.amount_grams|floatformat:1|mul:rf.fat.content_per_gram|floatformat:1 }}g</td>
+                            <td>{{ rf.amount_grams|floatformat:1|mul:rf.fat.calories_per_gram|floatformat:0 }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        {% endif %}
+        
+        {% if vitamins %}
+        <div class="card mb-3">
+            <div class="card-header">
+                <h5 class="mb-0">Vitamins</h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-sm">
+                    <thead>
+                        <tr>
+                            <th>Vitamin</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for rv in vitamins %}
+                        <tr>
+                            <td>{{ rv.vitamin.name }}</td>
+                            <td>{{ rv.amount_mg }} {{ rv.vitamin.unit }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5>Nutrition Summary</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Total Calories:</strong> {{ total_calories|floatformat:0 }} cal</p>
+                <p><strong>For Pet:</strong> {{ recipe.pet.name }}</p>
+                <p><strong>Pet Weight:</strong> {{ recipe.pet.weight }} kg</p>
+                <hr>
+                <p class="small text-muted">This recipe is specifically designed for {{ recipe.pet.name }} based on their profile.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add custom template filter for multiplication -->
+{% load static %}
+{% templatetag openblock %} load mathfilters {% templatetag closeblock %}
+{% endblock %}

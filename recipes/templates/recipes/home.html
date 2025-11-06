@@ -1,0 +1,59 @@
+{% extends 'recipes/base.html' %}
+
+{% block title %}Welcome - Pet Recipe System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <div class="text-center mb-5">
+            <h1 class="display-4">Welcome to Pet Recipe System</h1>
+            <p class="lead">Personalized meal plans for your beloved pets</p>
+        </div>
+
+        <div class="row mb-5">
+            <div class="col-md-4">
+                <div class="card h-100 text-center">
+                    <div class="card-body">
+                        <h2 class="display-1">🐕</h2>
+                        <h4 class="card-title">Pet Profiles</h4>
+                        <p class="card-text">Create detailed profiles for each of your pets including their species, weight, age, and dietary needs.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 text-center">
+                    <div class="card-body">
+                        <h2 class="display-1">🥗</h2>
+                        <h4 class="card-title">Custom Recipes</h4>
+                        <p class="card-text">Get personalized recipe recommendations based on your pet's nutritional requirements.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 text-center">
+                    <div class="card-body">
+                        <h2 class="display-1">📊</h2>
+                        <h4 class="card-title">Nutrition Tracking</h4>
+                        <p class="card-text">Monitor proteins, fats, vitamins, and calories to ensure balanced nutrition.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {% if not user.is_authenticated %}
+        <div class="text-center">
+            <h3>Get Started Today!</h3>
+            <p>Join thousands of pet owners providing better nutrition for their pets.</p>
+            <a href="{% url 'register' %}" class="btn btn-primary btn-lg me-3">Sign Up</a>
+            <a href="{% url 'login' %}" class="btn btn-outline-primary btn-lg">Login</a>
+        </div>
+        {% else %}
+        <div class="text-center">
+            <h3>Welcome back, {{ user.username }}!</h3>
+            <p>Ready to check on your pets' nutrition?</p>
+            <a href="{% url 'dashboard' %}" class="btn btn-primary btn-lg">Go to Dashboard</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

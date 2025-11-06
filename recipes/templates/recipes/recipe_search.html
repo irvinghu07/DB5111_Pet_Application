@@ -1,0 +1,41 @@
+{% extends 'recipes/base.html' %}
+
+{% block title %}Recipe Search - Pet Recipe System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1>Recipe Search</h1>
+        <p class="lead">Find recipes for your pets</p>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-8">
+        <form hx-get="{% url 'recipe_search' %}" 
+              hx-trigger="keyup changed delay:500ms from:#id_search" 
+              hx-target="#recipe-results">
+            {{ form.as_p }}
+        </form>
+        
+        <div id="recipe-results">
+            {% include 'recipes/partials/recipe_list.html' %}
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5>Search Tips</h5>
+            </div>
+            <div class="card-body">
+                <ul class="small">
+                    <li>Search updates automatically as you type</li>
+                    <li>Try searching by recipe name or description</li>
+                    <li>Only your pets' recipes will be shown</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

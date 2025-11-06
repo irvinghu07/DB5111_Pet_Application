@@ -1,0 +1,80 @@
+{% extends 'recipes/base.html' %}
+
+{% block title %}{{ pet.name }} - Pet Recipe System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <h1>{{ pet.name }}</h1>
+        <p class="lead">{{ pet.get_species_display }} - {{ pet.breed }}</p>
+        
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5 class="card-title">Pet Information</h5>
+                <div class="row">
+                    <div class="col-md-6">
+                        <p><strong>Age:</strong> {{ pet.age }} years</p>
+                        <p><strong>Weight:</strong> {{ pet.weight }} kg</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p><strong>Added:</strong> {{ pet.created_at|date:"F d, Y" }}</p>
+                        <p><strong>Recommended Daily Calories:</strong> {{ daily_calories|floatformat:0 }} cal</p>
+                    </div>
+                </div>
+                <div class="mt-3">
+                    <a href="{% url 'edit_pet' pet.pk %}" class="btn btn-warning">Edit Pet</a>
+                    <a href="{% url 'delete_pet' pet.pk %}" class="btn btn-danger">Delete Pet</a>
+                </div>
+            </div>
+        </div>
+
+        <h2>Active Recipes</h2>
+        {% if recipes %}
+            <div class="row">
+                {% for recipe in recipes %}
+                <div class="col-md-6 mb-3">
+                    <div class="card recipe-card">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ recipe.name }}</h5>
+                            <p class="card-text">{{ recipe.description|truncatewords:20 }}</p>
+                            <p class="card-text">
+                                <small class="text-muted">
+                                    Prep Time: {{ recipe.preparation_time }} min | 
+                                    Calories: {{ recipe.calculate_total_calories|floatformat:0 }}
+                                </small>
+                            </p>
+                            <a href="{% url 'recipe_detail' recipe.pk %}" class="btn btn-primary btn-sm">View Recipe</a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="alert alert-info">
+                <p>No recipes have been created for {{ pet.name }} yet.</p>
+                <p>Contact an admin to create custom recipes for your pet.</p>
+            </div>
+        {% endif %}
+        
+        <a href="{% url 'recommend_recipes' pet.pk %}" class="btn btn-success mt-3">Get Recipe Recommendations</a>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5>Nutrition Guidelines</h5>
+            </div>
+            <div class="card-body">
+                <p class="small">Based on {{ pet.name }}'s profile:</p>
+                <ul class="small">
+                    <li>Daily Calories: ~{{ daily_calories|floatformat:0 }} cal</li>
+                    <li>Protein: 25-30% of diet</li>
+                    <li>Fat: 15-20% of diet</li>
+                    <li>Ensure adequate vitamins and minerals</li>
+                </ul>
+                <p class="small text-muted">These are general guidelines. Consult your veterinarian for specific dietary needs.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

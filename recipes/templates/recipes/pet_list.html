@@ -1,0 +1,44 @@
+{% extends 'recipes/base.html' %}
+
+{% block title %}My Pets - Pet Recipe System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1>My Pets</h1>
+        <a href="{% url 'add_pet' %}" class="btn btn-success mb-3">Add New Pet</a>
+    </div>
+</div>
+
+{% if pets %}
+<div class="row">
+    {% for pet in pets %}
+    <div class="col-md-4 mb-4">
+        <div class="card pet-card h-100">
+            <div class="card-body">
+                <h5 class="card-title">{{ pet.name }}</h5>
+                <h6 class="card-subtitle mb-2 text-muted">{{ pet.get_species_display }} - {{ pet.breed }}</h6>
+                <ul class="list-unstyled">
+                    <li><strong>Age:</strong> {{ pet.age }} years</li>
+                    <li><strong>Weight:</strong> {{ pet.weight }} kg</li>
+                    <li><strong>Added:</strong> {{ pet.created_at|date:"M d, Y" }}</li>
+                    <li><strong>Recipes:</strong> {{ pet.recipes.count }}</li>
+                </ul>
+                <div class="btn-group" role="group">
+                    <a href="{% url 'pet_detail' pet.pk %}" class="btn btn-primary btn-sm">View</a>
+                    <a href="{% url 'edit_pet' pet.pk %}" class="btn btn-warning btn-sm">Edit</a>
+                    <a href="{% url 'recommend_recipes' pet.pk %}" class="btn btn-success btn-sm">Recipes</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="alert alert-info">
+    <h4>No pets yet!</h4>
+    <p>Start by adding your first pet to get personalized recipe recommendations.</p>
+    <a href="{% url 'add_pet' %}" class="btn btn-primary">Add Your First Pet</a>
+</div>
+{% endif %}
+{% endblock %}
